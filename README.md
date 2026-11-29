@@ -5,21 +5,23 @@
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [Writing a Post](#-writing-a-post)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
+- [What's My Purpose?](#whats-my-purpose)
+- [Writing a Post](#writing-a-post)
+- [One-time Setup](#one-time-setup)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
   - [Run Locally](#run-locally)
   - [Test](#test)
+  - [GitHub Actions](#github-actions)
   - [Build](#build)
   - [Deploy](#deploy)
-- [How to Contribute](#-how-to-contribute)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🧠 What's My Purpose?
+## What's My Purpose?
 
 To write things down somewhere I own, and have them show up properly when shared or searched for.
 
@@ -28,7 +30,7 @@ get finished markup instead of an empty `<div>`. Readers get a normal SPA after 
 
 ---
 
-## ✍️ Writing a Post
+## Writing a Post
 
 Posts live in `src/content/posts/` as HTML with YAML frontmatter. Add a file, push, done.
 
@@ -164,7 +166,7 @@ INCLUDE_FUTURE=1 npm run posts:build
 
 ---
 
-## ⚙️ One-time Setup
+## One-time Setup
 
 Both Cloudflare workers live in the [`scripts`](https://github.com/rbrock44/scripts) repo
 under `cloudflare-workers/`, and are deployed from the Cloudflare dashboard.
@@ -207,7 +209,7 @@ disable the scheduled workflow after 60 quiet days.
 
 ---
 
-## 🛠️ Technologies
+## Technologies
 
 - `Angular 22` - zoneless, standalone components, `outputMode: 'static'`
 - `Vitest 5` - unit tests through the Angular `unit-test` builder
@@ -217,23 +219,34 @@ disable the scheduled workflow after 60 quiet days.
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
-```bash
-npm install
-```
+- Install [Node](https://nodejs.org/en) 24 (pinned in `.nvmrc`)
+- Clone the [repo](https://github.com/rbrock44/blog)
 
 ### Run Locally
 
 ```bash
+npm install
 npm start
 ```
+
+Opens at `http://localhost:4200`. Posts are rebuilt before every start and build.
 
 ### Test
 
 ```bash
 npm test
 ```
+
+### GitHub Actions
+
+- `deploy.yml`
+    - Trigger: push to `master`
+    - Steps: installs dependencies, builds posts, runs unit tests, builds with `npm run deploy`, adds the `CNAME` and SPA fallback, publishes to GitHub Pages
+- `scheduled-publish.yml`
+    - Trigger: daily at 13:00 UTC, or manual
+    - Steps: the same build and deploy, so posts with a future date go live on their day
 
 ### Build
 
@@ -247,13 +260,13 @@ Prerendered output lands in `dist/blog/browser`.
 
 Pushing to `master` builds and deploys via GitHub Actions.
 
-> ⚠️ `blog` must be present in the `allowedSubdomains` array in
+>  `blog` must be present in the `allowedSubdomains` array in
 > [`scripts/cloudflare-workers/unknown-subdomain-redirect.ts`](https://github.com/rbrock44/scripts)
 > or every request is redirected to `lost.ryan-brock.com`.
 
 ---
 
-## 🤝 How to Contribute
+## How to Contribute
 
 Found a typo or a small, obvious fix? Open a PR directly.
 Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
