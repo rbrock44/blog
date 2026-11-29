@@ -210,6 +210,7 @@ disable the scheduled workflow after 60 quiet days.
 ## 🛠️ Technologies
 
 - `Angular 22` - zoneless, standalone components, `outputMode: 'static'`
+- `Vitest 5` - unit tests through the Angular `unit-test` builder
 - `GitHub Pages` - static hosting at `blog.ryan-brock.com`
 - `Cloudflare Worker + KV` - view and like counts, the only live service
   ([`blog-counters.ts`](https://github.com/rbrock44/scripts) in the scripts repo)
